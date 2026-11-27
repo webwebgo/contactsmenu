@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Management System</title>
+</head>
+<style>
+     body{
+              margin: 0px;
+            padding: 0px;
+            background-color: whitesmoke;
+        }
+        
+          #header{
+            height: 100px;
+            width: 100%;
+            padding: 10px 10px;
+            border-width:0px 0px 2px 0px ;
+            background-color: snow;
+            color: rgb(60, 134, 156);
+            border-style: double;
+            display: inline-flex;
+            align-items: center;
+            justify-content:space-between;
+            border-bottom: 10px solid rgb(60, 134, 156);
+            border-radius: 0%;
+        }
+
+        .logo{
+
+            width: 30%;
+            display: flex;
+            align-items:start;
+        }
+
+        .logo img{
+
+            height: 100px;
+            width: 100px;
+            
+        }
+
+        .h1 {
+            margin-top: 5px;
+            color: rgb(60, 134, 156);
+            font-size: 25px;
+            text-align: center;
+            padding-right: 30%;
+            width: 50%;
+             text-shadow: 2px 2px 4px white;
+        }
+</style>
+
+<script>
+
+let contacts = [];
+
+
+function addcontact() {
+
+    let contact_name = prompt("Enter contact name");
+    let phone_number = prompt("Enter phone number");
+
+    if (contact_name && phone_number) {
+
+        let contactobj = {
+            names: contact_name,
+            numbers: phone_number
+        };
+
+        contacts.push(contactobj);
+
+        console.log("Contact Added Successfully!");
+    }
+    else {
+        console.log("Please enter name and phone number");
+    }
+}
+
+
+function view_contact() {
+
+    console.log("===== ALL CONTACTS =====");
+
+    if (contacts.length === 0) {
+        console.log("No contacts found");
+    }
+    else {
+
+        for (let i = 0; i < contacts.length; i++) {
+
+            console.log("Name: " + contacts[i].names);
+            console.log("Phone: " + contacts[i].numbers);
+
+        }
+    }
+}
+
+
+function search_contact() {
+
+    let searchname = prompt("Enter contact name to search");
+
+    let result = contacts.find(contact =>
+        contact.names.toLowerCase() === searchname.toLowerCase()
+    );
+
+    if (result) {
+        console.log("Contact Found!");
+        console.log("Name: " + result.names);
+        console.log("Phone: " + result.numbers);
+    }
+    else {
+        console.log("Contact does not exist");
+    }
+}
+
+
+function remove_contact() {
+
+    let removename = prompt("Enter contact name to remove");
+
+    let index = contacts.findIndex(contact =>
+        contact.names.toLowerCase() === removename.toLowerCase()
+    );
+
+    if (index !== -1) {
+
+        contacts.splice(index, 1);
+
+        console.log("Contact Removed Successfully!");
+    }
+    else {
+        console.log("Contact not found");
+    }
+}
+
+while (true) {
+
+    let option = Number(prompt(
+        "===== CONTACT MANAGEMENT SYSTEM =====\n" +
+        "1. Add New Contact\n" +
+        "2. View All Contacts\n" +
+        "3. Search Contact\n" +
+        "4. Remove Contact\n" +
+        "5. Exit\n\n" +
+        "Enter your choice:"
+    ));
+
+    if (option === 1) {
+        addcontact();
+    }
+    else if (option === 2) {
+        view_contact();
+    }
+    else if (option === 3) {
+        search_contact();
+    }
+    else if (option === 4) {
+        remove_contact();
+    }
+    else if (option === 5) {
+        console.log("Program Exited Successfully!");
+        break;
+    }
+    else {
+        console.log("Invalid Option! Please try again.");
+    }
+
+}
+
+</script>
+<body>
+     <div id="header">
+        <div class="logo">
+            <img
+                src="https://img.magnific.com/premium-vector/letter-w-beauty-flower-logo-with-creative-concept-company-business-decorative-flower-beauty-spa-premium-vector-template_754537-5440.jpg?semt=ais_hybrid&w=740&q=80" 
+                alt="wajiha logo">
+        </div>    
+         <div class="h1">
+        <h1>FOR CONTACT</h1>
+    </div>
+
+    </div>
+
+</body>
+</html>
